@@ -194,6 +194,8 @@ pytest tests/test_connection.py tests/test_schema.py tests/test_view.py
 | `test_storage.py` | unitário | não | CSV e Parquet writers, factory |
 | `test_database_helpers.py` | unitário | não | `_df_to_copy_buffer`, null handling, escape de caracteres |
 | `test_processor.py` | unitário | não | detecção de grupo, normalização, rejeitos, pipeline CSV→parquet |
+| `test_pipeline.py` | unitário | não | propagação de workers por estágio, snapshot explícito sem descoberta |
+| `test_main_cli.py` | unitário | não | flags da CLI, aliases, validação de workers, parsing de datas |
 | `test_connection.py` | integração | sim | conectividade e tabelas |
 | `test_schema.py` | integração | sim | colunas de tabelas e view |
 | `test_view.py` | integração | sim | integridade de dados via `vw_empresas_completo` |
@@ -202,7 +204,8 @@ pytest tests/test_connection.py tests/test_schema.py tests/test_view.py
 # Apenas unitários (sem banco)
 pytest tests/test_config.py tests/test_normalizer.py tests/test_crawler.py \
        tests/test_downloader.py tests/test_extractor.py tests/test_storage.py \
-       tests/test_database_helpers.py tests/test_processor.py
+       tests/test_database_helpers.py tests/test_processor.py \
+       tests/test_pipeline.py tests/test_main_cli.py
 ```
 
 > Os testes de integração são ignorados automaticamente (`pytest.skip`) se o banco não estiver acessível.
